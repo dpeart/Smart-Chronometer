@@ -116,9 +116,24 @@
 		<string name="subject_clock_day" value="SAT" />
 		<string name="subject_clock_date" value="30" />
 		<string name="subject_clock_moon_illumination" value="100%" />
-		<int name="subject_clock_hour_hand_rotation" value="180" min_value="0" max_value="3599" />
-		<int name="subject_clock_minute_hand_rotation" value="1800" min_value="0" max_value="3599" />
-		<int name="subject_clock_second_hand_rotation" value="2700" min_value="0" max_value="3599" />
+		<int
+			name="subject_clock_hour_hand_rotation"
+			value="600"
+			min_value="0"
+			max_value="3599"
+		/>
+		<int
+			name="subject_clock_minute_hand_rotation"
+			value="350"
+			min_value="0"
+			max_value="3599"
+		/>
+		<int
+			name="subject_clock_second_hand_rotation"
+			value="2700"
+			min_value="0"
+			max_value="3599"
+		/>
 		<string name="subject_weather_location" value="Goshen" />
 		<string
 			name="subject_weather_historical_comparison"

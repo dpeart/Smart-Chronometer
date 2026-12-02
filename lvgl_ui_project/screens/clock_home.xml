@@ -180,7 +180,7 @@
 			height="226"
 			pivot_x="4"
 			pivot_y="156"
-			ation="180"
+			rotation="{subject_clock_hour_hand_rotation}"
 		/>
 
 		<!-- Hour hand -->
@@ -192,7 +192,7 @@
 			height="226"
 			pivot_x="4"
 			pivot_y="156"
-	roation="180"
+			rotation="{subject_clock_hour_hand_rotation}"
 		/>
 
 		<!-- Minute hand shadow -->
