@@ -1,0 +1,256 @@
+<screen>
+	<view
+		width="480"
+		height="480"
+		style_bg_color="{subject_clock_dark_theme == 1 ? clock_dial_bg_dark : clock_dial_bg_light}"
+		style_bg_opa="100%"
+		style_border_width="0"
+	>
+		<lv_button
+			x="0"
+			y="0"
+			width="480"
+			height="480"
+			style_bg_opa="0"
+			style_border_width="0"
+			style_border_color="{subject_clock_dark_theme == 1 ? 0x090b0f : 0xf3ebdd}"
+			style_radius="0"
+		>
+			<set_subject_event
+				subject="subject_clock_dark_theme"
+				value="{!subject_clock_dark_theme}"
+			/>
+		</lv_button>
+		<lv_image
+			src="clock_face_dark"
+			width="480"
+			height="480"
+			hidden="{subject_clock_dark_theme == 0}"
+		/>
+		<lv_image
+			src="clock_face_light"
+			width="480"
+			height="480"
+			hidden="{subject_clock_dark_theme == 1}"
+		/>
+
+		<lv_button
+			x="77"
+			y="192"
+			width="96"
+			height="96"
+			style_bg_opa="0%"
+			style_border_width="0"
+			style_shadow_width="0"
+		>
+			<lv_image
+				src="weather_partly_cloudy_day"
+				width="100%"
+				height="100%"
+				scale_x="100"
+				scale_y="100"
+				inner_align="center"
+				style_image_opa="200"
+			>
+				<event_cb
+					callback="weather_icon_bind_subject"
+					trigger="{true}"
+					user_data="0"
+				/>
+			</lv_image>
+			<screen_create_event
+				screen="weather_home"
+				anim_type="move_left"
+				duration="300"
+			/>
+		</lv_button>
+		<lv_label
+			text="{subject_clock_weather_temperature}"
+			x="77"
+			y="284"
+			width="85"
+			height="30"
+			style_text_align="center"
+			style_text_font="font_clock_mono_bold"
+		>
+			<style
+				name="style_clock_dark_gold_text"
+				enabled="{subject_clock_dark_theme == 1}"
+			/>
+			<style
+				name="style_clock_light_gold_text"
+				enabled="{subject_clock_dark_theme == 0}"
+			/>
+		</lv_label>
+
+		<lv_roller
+			options="'MON&#10;TUE&#10;WED&#10;THU&#10;FRI&#10;SAT&#10;SUN'"
+			selected="5"
+			x="326"
+			y="223"
+			width="54"
+			height="34"
+			style_text_align="center"
+		>
+			<style
+				name="style_clock_dark_roller_main"
+				selector="main"
+				enabled="{subject_clock_dark_theme == 1}"
+			/>
+			<style
+				name="style_clock_dark_roller_selected"
+				selector="selected"
+				enabled="{subject_clock_dark_theme == 1}"
+			/>
+			<style
+				name="style_clock_light_roller_main"
+				selector="main"
+				enabled="{subject_clock_dark_theme == 0}"
+			/>
+			<style
+				name="style_clock_light_roller_selected"
+				selector="selected"
+				enabled="{subject_clock_dark_theme == 0}"
+			/>
+		</lv_roller>
+		<lv_roller
+			options="'1&#10;2&#10;3&#10;4&#10;5&#10;6&#10;7&#10;8&#10;9&#10;10&#10;11&#10;12&#10;13&#10;14&#10;15&#10;16&#10;17&#10;18&#10;19&#10;20&#10;21&#10;22&#10;23&#10;24&#10;25&#10;26&#10;27&#10;28&#10;29&#10;30&#10;31'"
+			selected="29"
+			x="384"
+			y="223"
+			width="48"
+			height="34"
+			style_text_align="center"
+		>
+			<style
+				name="style_clock_dark_roller_main"
+				selector="main"
+				enabled="{subject_clock_dark_theme == 1}"
+			/>
+			<style
+				name="style_clock_dark_roller_selected"
+				selector="selected"
+				enabled="{subject_clock_dark_theme == 1}"
+			/>
+			<style
+				name="style_clock_light_roller_main"
+				selector="main"
+				enabled="{subject_clock_dark_theme == 0}"
+			/>
+			<style
+				name="style_clock_light_roller_selected"
+				selector="selected"
+				enabled="{subject_clock_dark_theme == 0}"
+			/>
+		</lv_roller>
+
+		<lv_image
+			src="clock_moon_full"
+			x="202"
+			y="334"
+			width="72"
+			height="72"
+			style_image_opa="175"
+		/>
+		<lv_label
+			text="{subject_clock_moon_illumination}"
+			x="185"
+			y="404"
+			width="110"
+			height="30"
+			style_text_align="center"
+			style_text_font="font_clock_mono_medium"
+		>
+			<style
+				name="style_clock_dark_gold_text"
+				enabled="{subject_clock_dark_theme == 1}"
+			/>
+			<style
+				name="style_clock_light_complication_text"
+				enabled="{subject_clock_dark_theme == 0}"
+			/>
+		</lv_label>
+
+		<!-- Hour hand shadow -->
+		<lv_image
+			src="clock_hour_hand_shadow"
+			x="238"
+			y="83"
+			width="9"
+			height="226"
+			pivot_x="4"
+			pivot_y="156"
+			ation="180"
+		/>
+
+		<!-- Hour hand -->
+		<lv_image
+			src="clock_hour_hand"
+			x="236"
+			y="84"
+			width="9"
+			height="226"
+			pivot_x="4"
+			pivot_y="156"
+	roation="180"
+		/>
+
+		<!-- Minute hand shadow -->
+		<lv_image
+			src="clock_minute_hand_shadow"
+			x="239"
+			y="40"
+			width="9"
+			height="274"
+			pivot_x="4"
+			pivot_y="204"
+			rotation="{subject_clock_minute_hand_rotation}"
+		/>
+
+		<!-- Minute hand -->
+		<lv_image
+			src="clock_minute_hand"
+			x="236"
+			y="36"
+			width="9"
+			height="274"
+			pivot_x="4"
+			pivot_y="204"
+			rotation="{subject_clock_minute_hand_rotation}"
+		/>
+
+		<!-- Second hand shadow -->
+		<lv_image
+			src="clock_second_hand_shadow"
+			x="239"
+			y="17"
+			width="10"
+			height="298"
+			pivot_x="5"
+			pivot_y="228"
+			rotation="{subject_clock_second_hand_rotation}"
+		/>
+
+		<!-- Second hand -->
+		<lv_image
+			src="clock_second_hand"
+			x="235"
+			y="12"
+			width="10"
+			height="298"
+			pivot_x="5"
+			pivot_y="228"
+			rotation="{subject_clock_second_hand_rotation}"
+		/>
+
+		<lv_image
+			src="clock_pivot"
+			x="220"
+			y="220"
+			width="40"
+			height="40"
+			scale_x="60"
+			scale_y="60"
+		/>
+	</view>
+</screen>

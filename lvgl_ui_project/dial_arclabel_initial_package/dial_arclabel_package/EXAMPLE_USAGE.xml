@@ -1,0 +1,13 @@
+<dial_arclabel
+    id="city_label"
+    x="0" y="0" width="480" height="480"
+    text="NEW YORK"
+    radius="175"
+    start_angle="220"
+    angle_span="70"
+    dir="clockwise"
+    text_align="center"
+    center_offset_x="0"
+    center_offset_y="0"
+    text_font="font_24"
+    text_color="#FFFFFF" />

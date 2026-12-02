@@ -1,0 +1,8 @@
+# Generated build and preview output directories, wherever they occur
+**/build/
+**/preview-build/
+**/preview-bin/
+
+# LVGL Pro-generated C source and headers
+**/*_gen.c
+**/*_gen.h

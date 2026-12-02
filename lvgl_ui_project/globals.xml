@@ -1,0 +1,441 @@
+<globals>
+	<api>
+		<!-- Add <enumdefs> here -->
+	</api>
+	<consts>
+		<!-- Add <px>, <int>, <color> etc here -->
+		<color
+			name="clock_dial_bg_dark"
+			value="0x090b0f"
+			help="EEZ dark theme clock background"
+		/>
+		<color
+			name="clock_dial_bg_light"
+			value="0xf3ebdd"
+			help="EEZ light theme clock background"
+		/>
+		<color
+			name="clock_gold_dark"
+			value="0xd5ae62"
+			help="EEZ dark theme gold text and accents"
+		/>
+		<color
+			name="clock_gold_light"
+			value="0x292a2b"
+			help="EEZ light theme text"
+		/>
+		<color
+			name="clock_lume_dark"
+			value="0xd8dce2"
+			help="EEZ default-theme lume text"
+		/>
+		<color
+			name="clock_lume_light"
+			value="0x292a2b"
+			help="EEZ light theme lume text"
+		/>
+		<color
+			name="clock_roller_bg_dark"
+			value="0x090b0f"
+			help="EEZ dark roller background"
+		/>
+		<color
+			name="clock_roller_bg_light"
+			value="0xe4d5bf"
+			help="EEZ light roller background"
+		/>
+		<color
+			name="clock_roller_text_dark"
+			value="0xd8dce2"
+			help="EEZ dark roller text"
+		/>
+		<color
+			name="clock_roller_text_light"
+			value="0x292a2b"
+			help="EEZ light roller text"
+		/>
+		<color
+			name="clock_roller_border_dark"
+			value="0xd5ae62"
+			help="EEZ dark roller border"
+		/>
+		<color
+			name="clock_roller_border_light"
+			value="0xc49a50"
+			help="EEZ light roller border"
+		/>
+		<color
+			name="weather_dial_fill_dark"
+			value="0x171b24"
+			help="Dark theme inner weather dial fill"
+		/>
+		<color
+			name="weather_dial_fill_light"
+			value="0xfaf6ed"
+			help="Light theme inner weather dial fill"
+		/>
+		<color
+			name="weather_card_bg_dark"
+			value="0x242a34"
+			help="Dark theme forecast card and pill fill"
+		/>
+		<color
+			name="weather_card_bg_light"
+			value="0xf2ebdf"
+			help="Light theme forecast card and pill fill"
+		/>
+		<color
+			name="weather_card_border_dark"
+			value="0x454e5c"
+			help="Dark theme forecast card border"
+		/>
+		<color
+			name="weather_card_border_light"
+			value="0xc8b99e"
+			help="Light theme forecast card border"
+		/>
+		<color
+			name="weather_accent_dark"
+			value="0xf0a965"
+			help="Dark theme selected day accent"
+		/>
+		<color
+			name="weather_accent_light"
+			value="0xc49a50"
+			help="Light theme selected day accent"
+		/>
+	</consts>
+	<subjects>
+		<int
+			name="subject_clock_dark_theme"
+			value="0"
+			min_value="0"
+			max_value="1"
+		/>
+		<string name="subject_clock_weather_temperature" value="72F" />
+		<string name="subject_clock_day" value="SAT" />
+		<string name="subject_clock_date" value="30" />
+		<string name="subject_clock_moon_illumination" value="100%" />
+		<int name="subject_clock_hour_hand_rotation" value="180" min_value="0" max_value="3599" />
+		<int name="subject_clock_minute_hand_rotation" value="1800" min_value="0" max_value="3599" />
+		<int name="subject_clock_second_hand_rotation" value="2700" min_value="0" max_value="3599" />
+		<string name="subject_weather_location" value="Goshen" />
+		<string
+			name="subject_weather_historical_comparison"
+			value="+4° VS AVG"
+		/>
+		<string name="subject_weather_current_temperature" value="72°" />
+		<string
+			name="subject_weather_current_description"
+			value="Partly Cloudy"
+		/>
+		<string
+			name="subject_weather_current_details"
+			value="Feels 70° - 45% RH - 8 mph"
+		/>
+		<pointer
+			name="subject_weather_current_icon"
+			value="weather_partly_cloudy_day"
+		/>
+		<int
+			name="subject_weather_today_weekday"
+			value="0"
+			min_value="0"
+			max_value="6"
+		/>
+		<int
+			name="subject_weather_selected_day"
+			value="0"
+			min_value="0"
+			max_value="3"
+		/>
+		<string name="subject_weather_day_name_0" value="Today" />
+		<string name="subject_weather_day_name_1" value="MON" />
+		<string name="subject_weather_day_name_2" value="TUE" />
+		<string name="subject_weather_day_name_3" value="WED" />
+		<string name="subject_weather_day_high_low_0" value="72°/62°" />
+		<string name="subject_weather_day_high_low_1" value="74°/64°" />
+		<string name="subject_weather_day_high_low_2" value="75°/65°" />
+		<string name="subject_weather_day_high_low_3" value="69°/60°" />
+		<pointer name="subject_weather_icon_0" value="clock_weather_storm" />
+		<pointer
+			name="subject_weather_icon_1"
+			value="weather_partly_cloudy_day"
+		/>
+		<pointer name="subject_weather_icon_2" value="weather_clear_day" />
+		<pointer name="subject_weather_icon_3" value="weather_cloudy" />
+		<string
+			name="subject_weather_chart_values_0"
+			value="5 10 15 25 40 60 75 65 50 35 20 10"
+		/>
+		<string
+			name="subject_weather_chart_values_1"
+			value="0 0 5 10 20 35 50 45 30 15 5 0"
+		/>
+		<string
+			name="subject_weather_chart_values_2"
+			value="0 0 0 0 0 0 0 0 0 0 0 0"
+		/>
+		<string
+			name="subject_weather_chart_values_3"
+			value="5 10 15 25 40 55 100 100 55 40 25 15"
+		/>
+		<string
+			name="subject_weather_active_summary_0"
+			value="Today: 40% rain afternoon, Wind 14 mph"
+		/>
+		<string
+			name="subject_weather_active_summary_1"
+			value="Mon: Partly cloudy, Wind 8 mph"
+		/>
+		<string
+			name="subject_weather_active_summary_2"
+			value="Tue: Mostly sunny, Wind 6 mph"
+		/>
+		<string
+			name="subject_weather_active_summary_3"
+			value="Wed: Cloudy, Wind 12 mph"
+		/>
+	</subjects>
+	<images>
+		<data
+			name="clock_face_dark"
+			src_path="images/dark_starfield_clock_face_alpha_bg_480.png"
+			color_format="argb8888"
+		/>
+		<data
+			name="clock_face_light"
+			src_path="images/light_gold_face_alpha_bg_480.png"
+			color_format="argb8888"
+		/>
+		<data
+			name="clock_hour_hand"
+			src_path="images/hour_hand_gold_lume_alpha_226.png"
+			color_format="argb8888"
+		/>
+		<data
+			name="clock_minute_hand"
+			src_path="images/minute_hand_gold_lume_alpha_274.png"
+			color_format="argb8888"
+		/>
+		<data
+			name="clock_second_hand"
+			src_path="images/second_hand_red_metal_alpha_298.png"
+			color_format="argb8888"
+		/>
+		<data
+			name="clock_hour_hand_shadow"
+			src_path="images/hour_hand_shadow.png"
+			color_format="argb8888"
+		/>
+		<data
+			name="clock_minute_hand_shadow"
+			src_path="images/minute_hand_shadow.png"
+			color_format="argb8888"
+		/>
+		<data
+			name="clock_second_hand_shadow"
+			src_path="images/second_hand_shadow.png"
+			color_format="argb8888"
+		/>
+		<data
+			name="clock_weather_storm"
+			src_path="images/12_thunderstorm.png"
+			color_format="argb8888"
+		/>
+		<data
+			name="weather_clear_day"
+			src_path="images/01_clear_day.png"
+			color_format="argb8888"
+		/>
+		<data
+			name="weather_partly_cloudy_day"
+			src_path="images/03_partly_cloudy_day.png"
+			color_format="argb8888"
+		/>
+		<data
+			name="weather_cloudy"
+			src_path="images/05_cloudy.png"
+			color_format="argb8888"
+		/>
+		<data
+			name="weather_rain_chance_high"
+			src_path="images/10_rain.png"
+			color_format="argb8888"
+		/>
+		<data
+			name="weather_snow"
+			src_path="images/14_snow.png"
+			color_format="argb8888"
+		/>
+		<data
+			name="clock_moon_full"
+			src_path="images/moon_phase_full.png"
+			color_format="argb8888"
+		/>
+		<data
+			name="clock_pivot"
+			src_path="images/clock_pivot.png"
+			color_format="argb8888"
+		/>
+	</images>
+	<fonts>
+		<bin
+			name="font_clock_mono_regular"
+			src_path="fonts/IBMPlexMono-Regular.ttf"
+			size="16"
+			bpp="4"
+			as_file="false"
+		/>
+		<bin
+			name="font_clock_mono_medium"
+			src_path="fonts/IBMPlexMono-Medium.ttf"
+			size="16"
+			bpp="4"
+			as_file="false"
+		/>
+		<bin
+			name="font_clock_mono_bold"
+			src_path="fonts/IBMPlexMono-Bold.ttf"
+			size="16"
+			bpp="4"
+			as_file="false"
+		/>
+		<bin
+			name="font_weather_temp"
+			src_path="fonts/IBMPlexMono-Bold.ttf"
+			size="48"
+			bpp="4"
+			symbols="°"
+			as_file="false"
+		/>
+		<bin
+			name="font_weather_heading"
+			src_path="fonts/IBMPlexMono-Medium.ttf"
+			size="20"
+			bpp="4"
+			as_file="false"
+		/>
+		<bin
+			name="font_weather_heading_semibold"
+			src_path="fonts/IBMPlexMono-SemiBold.ttf"
+			size="20"
+			bpp="4"
+			as_file="false"
+		/>
+		<bin
+			name="font_weather_detail"
+			src_path="fonts/IBMPlexMono-Bold.ttf"
+			size="14"
+			bpp="4"
+			symbols="°"
+			as_file="false"
+		/>
+		<bin
+			name="font_weather_detail_large"
+			src_path="fonts/IBMPlexMono-Regular.ttf"
+			size="15"
+			bpp="4"
+			symbols="°"
+			as_file="false"
+		/>
+		<bin
+			name="font_weather_detail_large_semibold"
+			src_path="fonts/IBMPlexMono-SemiBold.ttf"
+			size="15"
+			bpp="4"
+			symbols="°"
+			as_file="false"
+		/>
+		<bin
+			name="font_clock_mono_light_16"
+			src_path="fonts/IBMPlexMono-Light.ttf"
+			size="16"
+			bpp="4"
+			as_file="false"
+		/>
+		<bin
+			name="font_clock_mono_light_20"
+			src_path="fonts/IBMPlexMono-Light.ttf"
+			size="20"
+			bpp="4"
+			as_file="false"
+		/>
+	</fonts>
+	<styles>
+		<style
+			name="style_clock_dark_canvas"
+			bg_color="{clock_dial_bg_dark}"
+			bg_opa="100%"
+			border_width="0"
+		/>
+		<style
+			name="style_clock_light_canvas"
+			bg_color="{clock_dial_bg_light}"
+			bg_opa="100%"
+			border_width="0"
+		/>
+		<style
+			name="style_clock_dark_gold_text"
+			text_color="{clock_gold_dark}"
+		/>
+		<style
+			name="style_clock_light_gold_text"
+			text_color="{clock_gold_light}"
+		/>
+		<style
+			name="style_clock_dark_complication_text"
+			text_color="{clock_gold_dark}"
+		/>
+		<style
+			name="style_clock_light_complication_text"
+			text_color="{clock_gold_light}"
+		/>
+		<style
+			name="style_clock_dark_lume_text"
+			text_color="{clock_lume_dark}"
+		/>
+		<style
+			name="style_clock_light_lume_text"
+			text_color="{clock_lume_light}"
+		/>
+		<style
+			name="style_clock_dark_roller_main"
+			text_line_space="15"
+			bg_color="{clock_roller_bg_dark}"
+			bg_opa="100%"
+			border_color="{clock_roller_border_dark}"
+			border_width="1"
+			radius="8"
+			text_color="{clock_roller_text_dark}"
+			text_font="font_clock_mono_regular"
+			text_align="center"
+		/>
+		<style
+			name="style_clock_dark_roller_selected"
+			bg_opa="0%"
+			border_width="0"
+			text_color="{clock_roller_text_dark}"
+			text_font="font_clock_mono_regular"
+			text_align="center"
+		/>
+		<style
+			name="style_clock_light_roller_main"
+			text_line_space="15"
+			bg_color="0xe4d5bf"
+			bg_opa="100%"
+			border_color="0xc49a50"
+			border_width="1"
+			radius="8"
+			text_color="0x292a2b"
+			text_font="font_clock_mono_regular"
+		/>
+		<style
+			name="style_clock_light_roller_selected"
+			bg_opa="0%"
+			border_width="0"
+			text_color="0x292a2b"
+			text_font="font_clock_mono_regular"
+		/>
+	</styles>
+</globals>

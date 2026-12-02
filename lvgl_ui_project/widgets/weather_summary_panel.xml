@@ -1,0 +1,24 @@
+<widget>
+    <previews>
+        <preview width="480" height="480" style_bg_color="0x090b0f" />
+    </previews>
+    <api>
+        <prop name="fill_color" type="color" default="0xf4eee2"
+              help="Panel fill color."/>
+        <prop name="outline_color" type="color" default="0xc9bea7"
+              help="Panel outline color."/>
+        <prop name="top_y" type="int" default="350"
+              help="Y coordinate of the flat top edge in 480x480 dial coordinates."/>
+        <prop name="bottom_y" type="int" default="430"
+              help="Y coordinate of the flat bottom edge in 480x480 dial coordinates."/>
+        <prop name="outline_width" type="int" default="2"
+              help="Outline width in dial coordinate units."/>
+    </api>
+    <styles>
+        <style name="style_base" width="100%" height="100%"
+               bg_opa="0" border_width="0" pad_all="0" outline_width="0" />
+    </styles>
+    <view extends="lv_obj" scrollbar_mode="off">
+        <style name="style_base" />
+    </view>
+</widget>

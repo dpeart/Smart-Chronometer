@@ -1,0 +1,61 @@
+<widget>
+    <previews>
+        <preview width="480" height="480" style_bg_color="0x090b0f" />
+    </previews>
+
+    <api>
+        <enumdef name="dial_arclabel_dir" help="Direction in which the text follows the arc.">
+            <enum name="clockwise" />
+            <enum name="counter_clockwise" />
+        </enumdef>
+
+        <enumdef name="dial_arclabel_text_align" help="Horizontal placement of text within the configured angle span. The first value is the zero/default value.">
+            <enum name="center" />
+            <enum name="leading" />
+            <enum name="trailing" />
+        </enumdef>
+
+        <prop name="text" type="string" default="Arced Text" help="Text rendered along the arc." />
+        <prop name="radius" type="int" default="175" help="Arc radius in pixels." />
+        <prop name="start_angle" type="int" default="0" help="Starting angle in degrees. 0 is right; angles increase clockwise." />
+        <prop name="angle_span" type="int" default="360" help="Available arc span in degrees." />
+
+        <prop name="dir" help="Direction in which text follows the arc.">
+            <param name="dir" type="enum:dial_arclabel_dir" />
+        </prop>
+        <prop name="text_align" help="Horizontal alignment of text within the arc span.">
+            <param name="text_align" type="enum:dial_arclabel_text_align" />
+        </prop>
+
+        <prop name="center_offset_x" type="int" default="0" help="Horizontal offset of the arc center, in pixels. Negative values are clamped to zero by the native API adapter." />
+        <prop name="center_offset_y" type="int" default="0" help="Vertical offset of the arc center, in pixels. Negative values are clamped to zero by the native API adapter." />
+    </api>
+
+    <styles>
+        <style name="style_base"
+            width="100%"
+            height="100%"
+            bg_opa="0"
+            border_width="0"
+            pad_all="0"
+            outline_width="0" />
+    </styles>
+
+    <view extends="lv_obj" scrollbar_mode="off">
+        <style name="style_base" />
+        <!--
+            The native lv_arclabel is created as the only child of this host
+            by dial_arclabel_constructor_hook(). Keeping a named host gives
+            the generated widget struct a stable pointer to the native child
+            container without modifying generated files.
+        -->
+        <lv_obj name="arc_label_host"
+            width="100%"
+            height="100%"
+            style_bg_opa="0"
+            style_border_width="0"
+            style_pad_all="0"
+            style_outline_width="0"
+            scrollbar_mode="off" />
+    </view>
+</widget>
