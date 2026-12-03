@@ -1,0 +1,14 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Debug LVGL Simulator (MSVC)",
+      "type": "cppvsdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}/lvgl_ui_project/build/bin/lvgl_simulator.exe",
+      "args": [],
+      "cwd": "${workspaceFolder}/lvgl_ui_project",
+      "preLaunchTask": "Build LVGL simulator"
+    }
+  ]
+}

@@ -10,6 +10,10 @@
 
 #include "lvgl.h"
 #include "hal.h"
+#include "clock_driver.h"
+#include "weather_driver.h"
+#include "moon_driver.h"
+#include "location_config.h"
 #include "../screens/weather_home_gen.h"
 #include "../screens/clock_home_gen.h"
 // #include "../screens/components/weather_day_card_gen.h"
@@ -30,6 +34,15 @@ int main(void)
     UI_INIT("A:");      /* "A:" = file-system drive for file-based assets */
 
     lv_screen_load(clock_home_create());
+
+    /* Time comes from NTP packets on UDP port 12300 (see tools/ntp/send_ntp.ps1). */
+    clock_driver_init(LOCATION_TZ);
+
+    /* Forecast from Open-Meteo; refreshes every 15 minutes. */
+    weather_driver_init();
+
+    /* Moon phase and shadow, updated once a minute. */
+    moon_driver_init();
 
     lv_unlock();
 

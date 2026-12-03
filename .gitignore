@@ -6,3 +6,4 @@
 # LVGL Pro-generated C source and headers
 **/*_gen.c
 **/*_gen.h
+**/*_data.c

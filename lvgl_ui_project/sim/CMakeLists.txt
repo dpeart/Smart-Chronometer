@@ -210,12 +210,39 @@ endif()
 # ---------------------------------------------------------------------------
 #  Application
 # ---------------------------------------------------------------------------
-add_executable(${PROJECT_NAME} main.c hal.c)
+# Platform-independent clock and weather logic shared with the ESP32 build
+# (repo-root core/).
+set(CLOCK_CORE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../core")
+
+# cJSON parses the Open-Meteo replies. ESP-IDF ships the same library.
+# cJSON's CMakeLists still declares CMake 3.0; CMake 4 needs this to accept it.
+set(CMAKE_POLICY_VERSION_MINIMUM 3.5)
+set(ENABLE_CJSON_TEST OFF CACHE BOOL "" FORCE)
+set(ENABLE_CJSON_UTILS OFF CACHE BOOL "" FORCE)
+set(ENABLE_TARGET_EXPORT OFF CACHE BOOL "" FORCE)
+FetchContent_Declare(
+  cjson
+  GIT_REPOSITORY https://github.com/DaveGamble/cJSON.git
+  GIT_TAG v1.7.18
+  GIT_SHALLOW TRUE)
+FetchContent_MakeAvailable(cjson)
+
+add_executable(${PROJECT_NAME} main.c hal.c ntp_udp.c clock_driver.c
+  http_get.c weather_driver.c moon_driver.c
+  ${CLOCK_CORE_DIR}/clock_time.c
+  ${CLOCK_CORE_DIR}/weather.c
+  ${CLOCK_CORE_DIR}/moon.c
+  ${CLOCK_CORE_DIR}/location.c)
 target_include_directories(${PROJECT_NAME} PRIVATE
   ${CMAKE_CURRENT_SOURCE_DIR}
+  ${CLOCK_CORE_DIR}
+  ${cjson_SOURCE_DIR}
   ${UI_DIR}
   ${UI_DIR}/screens)
-target_link_libraries(${PROJECT_NAME} PRIVATE lib-ui lvgl ${BACKEND_LIBS})
+target_link_libraries(${PROJECT_NAME} PRIVATE lib-ui lvgl cjson ${BACKEND_LIBS})
+if(WIN32)
+  target_link_libraries(${PROJECT_NAME} PRIVATE ws2_32 winhttp)
+endif()
 
 # ThorVG is C++. Every source here is C, so CMake would pick the C driver and
 # leave the C++ standard library out of the link.
