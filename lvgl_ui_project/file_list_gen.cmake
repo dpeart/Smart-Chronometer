@@ -16,10 +16,12 @@ list(
   ${CMAKE_CURRENT_LIST_DIR}/images/clock_face_dark_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/clock_face_light_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/clock_hour_hand_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/images/clock_hour_hand_shadow_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/clock_minute_hand_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/images/clock_minute_hand_shadow_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/clock_moon_full_data.c
-  ${CMAKE_CURRENT_LIST_DIR}/images/clock_pivot_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/clock_second_hand_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/images/clock_second_hand_shadow_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/clock_weather_storm_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/weather_clear_day_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/weather_cloudy_data.c

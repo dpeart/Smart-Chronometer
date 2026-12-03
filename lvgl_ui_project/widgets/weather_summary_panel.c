@@ -199,7 +199,9 @@ void weather_summary_panel_constructor_hook(lv_obj_t * obj)
     lv_obj_set_user_data(obj, data);
 
     /* This is a passive backdrop. Do not let its full-screen bounds intercept taps. */
-    lv_obj_remove_flag(obj, LV_OBJ_FLAG_CLICKABLE | LV_OBJ_FLAG_CLICK_FOCUSABLE | LV_OBJ_FLAG_SCROLLABLE);
+    lv_obj_set_clickable(obj, false);
+    lv_obj_set_click_focusable(obj, false);
+    lv_obj_set_scrollable(obj, false);
 
     /* Keep the custom-drawn widget itself visually transparent. */
     lv_obj_set_style_bg_opa(obj, LV_OPA_TRANSP, 0);

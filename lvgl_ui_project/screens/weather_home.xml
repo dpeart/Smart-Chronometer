@@ -80,8 +80,8 @@
 			height="480"
 			text="{subject_weather_historical_comparison}"
 			radius="213"
-			start_angle="270"
-			angle_span="35"
+			start_angle="262"
+			angle_span="50"
 			dir="clockwise"
 			text_align="center"
 			center_offset_x="0"
@@ -181,10 +181,11 @@
 			<weather_day_card-precipitation>
 				<lv_chart
 					type="bar"
-					point_count="12"
+					point_count="24"
 					hor_div_line_count="0"
 					ver_div_line_count="0"
-					width="100%"
+					width="72"
+					x="4"
 					height="100%"
 					style_bg_opa="0%"
 					style_border_width="0"
@@ -194,7 +195,7 @@
 				>
 					<lv_chart-series
 						color="0x718fa5"
-						values="5 10 15 25 40 60 75 65 50 35 20 10"
+						values="5 5 10 10 15 15 25 25 40 40 60 60 75 75 65 65 50 50 35 35 20 20 10 10"
 					/>
 					<lv_chart-axis
 						axis="primary_y"
@@ -222,10 +223,11 @@
 			<weather_day_card-precipitation>
 				<lv_chart
 					type="bar"
-					point_count="12"
+					point_count="24"
 					hor_div_line_count="0"
 					ver_div_line_count="0"
-					width="100%"
+					width="72"
+					x="4"
 					height="100%"
 					style_bg_opa="0%"
 					style_border_width="0"
@@ -235,7 +237,7 @@
 				>
 					<lv_chart-series
 						color="0x718fa5"
-						values="0 0 5 10 20 35 50 45 30 15 5 0"
+						values="0 0 0 0 5 5 10 10 20 20 35 35 50 50 45 45 30 30 15 15 5 5 0 0"
 					/>
 					<lv_chart-axis
 						axis="primary_y"
@@ -263,10 +265,11 @@
 			<weather_day_card-precipitation>
 				<lv_chart
 					type="bar"
-					point_count="12"
+					point_count="24"
 					hor_div_line_count="0"
 					ver_div_line_count="0"
-					width="100%"
+					width="72"
+					x="4"
 					height="100%"
 					style_bg_opa="0%"
 					style_border_width="0"
@@ -276,7 +279,7 @@
 				>
 					<lv_chart-series
 						color="0x718fa5"
-						values="0 0 0 0 0 0 0 0 0 0 0 0"
+						values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0"
 					/>
 					<lv_chart-axis
 						axis="primary_y"
@@ -304,10 +307,11 @@
 			<weather_day_card-precipitation>
 				<lv_chart
 					type="bar"
-					point_count="12"
+					point_count="24"
 					hor_div_line_count="0"
 					ver_div_line_count="0"
-					width="100%"
+					width="72"
+					x="4"
 					height="100%"
 					style_bg_opa="0%"
 					style_border_width="0"
@@ -317,7 +321,7 @@
 				>
 					<lv_chart-series
 						color="0x718fa5"
-						values="5 10 15 25 40 55 70 65 55 40 25 15"
+						values="5 5 10 10 15 15 25 25 40 40 55 55 70 70 65 65 55 55 40 40 25 25 15 15"
 					/>
 					<lv_chart-axis
 						axis="primary_y"

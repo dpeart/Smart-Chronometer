@@ -37,7 +37,7 @@
  *   GLOBAL FUNCTIONS
  **********************/
 
-#define WEATHER_CHART_POINT_COUNT 12
+#define WEATHER_CHART_POINT_COUNT 24
 #define WEATHER_ICON_SUBJECT_COUNT 5
 
 static lv_subject_t * weather_icon_subjects[WEATHER_ICON_SUBJECT_COUNT];
@@ -58,6 +58,12 @@ void weather_icon_bind_subject(lv_event_t * e)
     lv_subject_t * subject = weather_icon_subjects[index];
     if(subject) lv_image_bind_src(image, subject);
 }
+void clock_moon_shadow_bind_subject(lv_event_t * e)
+{
+    lv_obj_t * image = lv_event_get_target(e);
+    if(image && subject_clock_moon_shadow) lv_image_bind_src(image, subject_clock_moon_shadow);
+}
+
 #define WEATHER_CHART_MAX_VALUE 100
 
 static lv_subject_t * weather_chart_subjects[] = {
@@ -84,7 +90,7 @@ static void weather_chart_update(lv_obj_t * chart, lv_subject_t * subject)
         char * end = NULL;
         long value = strtol(cursor, &end, 10);
         if(end == cursor || errno == ERANGE || value < 0 || value > WEATHER_CHART_MAX_VALUE) {
-            LV_LOG_WARN("Invalid precipitation chart data: expected 12 integers in range 0..100");
+            LV_LOG_WARN("Invalid precipitation chart data: expected 24 integers in range 0..100");
             return;
         }
 
@@ -94,7 +100,7 @@ static void weather_chart_update(lv_obj_t * chart, lv_subject_t * subject)
 
     while(cursor && (*cursor == ' ' || *cursor == '\t' || *cursor == '\r' || *cursor == '\n')) cursor++;
     if(count != WEATHER_CHART_POINT_COUNT || (cursor && *cursor)) {
-        LV_LOG_WARN("Invalid precipitation chart data: expected exactly 12 integers");
+        LV_LOG_WARN("Invalid precipitation chart data: expected exactly 24 integers");
         return;
     }
 

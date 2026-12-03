@@ -43,6 +43,7 @@ void lvgl_ui_project_init(const char * asset_path);
 
 void weather_chart_bind_subject(lv_event_t * e);
 void weather_icon_bind_subject(lv_event_t * e);
+void clock_moon_shadow_bind_subject(lv_event_t * e);
 
 /**********************
  *      MACROS
