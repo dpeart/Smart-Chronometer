@@ -22,6 +22,8 @@ static double clamp01(double v)
     return v < 0.0 ? 0.0 : (v > 1.0 ? 1.0 : v);
 }
 
+/* Uses the mean synodic month, so phase can be off by several hours. That is
+ * fine for a visual display but not for astronomy. */
 void moon_phase_at(int64_t unix_utc, moon_phase_t * out)
 {
     double days = (double)(unix_utc - NEW_MOON_2000_UNIX) / SECONDS_PER_DAY;
@@ -35,6 +37,9 @@ void moon_phase_at(int64_t unix_utc, moon_phase_t * out)
     out->waxing = age < SYNODIC_MONTH_DAYS / 2.0;
 }
 
+/* The terminator is an ellipse whose width follows the phase angle: it spans
+ * the whole disc at new and full moon and the straight half-line at quarters.
+ * Computed per pixel so the edge stays smooth at any size. */
 void moon_shadow_render(uint8_t * argb, int size, double age_days)
 {
     double angle = 2.0 * M_PI * age_days / SYNODIC_MONTH_DAYS;

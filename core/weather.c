@@ -22,6 +22,8 @@
     "&hourly=precipitation_probability" \
     "&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=auto&forecast_days=%d"
 
+/* Hourly times are matched by their date prefix rather than by index, because
+ * the forecast starts at local midnight and the days line up with the calendar. */
 /* Fill the day's hourly precipitation bins from the hourly entries whose
  * time begins with the day's date ("YYYY-MM-DDTHH:MM"). */
 static void fill_precip_bins(const cJSON * hourly_times, const cJSON * hourly_precip,
@@ -84,6 +86,8 @@ size_t weather_archive_path(char * buf, size_t cap, double latitude, double long
     return (size_t)n;
 }
 
+/* Averages are per series: a missing high or low for one year does not drop
+ * the whole day from the average. */
 bool weather_parse_historical(const char * json, int month, int day, weather_historical_t * out)
 {
     cJSON * root = cJSON_Parse(json);
@@ -130,6 +134,8 @@ done:
     cJSON_Delete(root);
     return ok;
 }
+/* Missing or malformed fields fail the whole parse, so the display keeps the
+ * previous forecast instead of showing half-updated values. */
 bool weather_parse_open_meteo(const char * json, weather_forecast_t * out)
 {
     memset(out, 0, sizeof *out);
@@ -249,6 +255,8 @@ weather_icon_t weather_icon_for_code(int code)
     return WEATHER_ICON_CLOUDY;
 }
 
+/* Parsed by hand from the date text, so no time zone or locale can shift the
+ * day: "2026-12-03" is always Thursday. */
 int weather_weekday_from_iso(const char * iso_date)
 {
     /* Expect exactly "YYYY-MM-DD". */

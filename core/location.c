@@ -26,6 +26,8 @@ const char * location_ip_api_path(void)
     return IP_API_PATH;
 }
 
+/* Only a successful reply with coordinates replaces the location, so a failed
+ * lookup leaves the fallback in place. */
 bool location_parse_ip_api(const char * json, location_t * out)
 {
     cJSON * root = cJSON_Parse(json);

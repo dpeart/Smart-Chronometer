@@ -19,6 +19,8 @@ static uint32_t read_u32_be(const uint8_t * p)
            ((uint32_t)p[2] << 8) | (uint32_t)p[3];
 }
 
+/* Rejecting unsynchronized, client-mode, and kiss-o'-death replies keeps a
+ * bad server from setting the clock to nonsense. */
 bool clock_time_parse_ntp(const uint8_t * packet, size_t len, int64_t * unix_utc)
 {
     if(packet == NULL || unix_utc == NULL || len < CLOCK_NTP_PACKET_SIZE) return false;
@@ -39,6 +41,8 @@ bool clock_time_parse_ntp(const uint8_t * packet, size_t len, int64_t * unix_utc
     return true;
 }
 
+/* Hands sweep continuously, so the hour and minute hands also move with the
+ * minutes and seconds, not in whole steps. */
 void clock_time_fields_from_tm(const struct tm * local, clock_time_fields_t * out)
 {
     int hour = local->tm_hour % 12;
@@ -57,6 +61,8 @@ void clock_time_fields_from_tm(const struct tm * local, clock_time_fields_t * ou
     out->date_index = local->tm_mday - 1;
 }
 
+/* Store the difference rather than the NTP time itself, so the local clock
+ * keeps running between packets and needs no system time change. */
 void clock_sync_apply(clock_sync_t * sync, int64_t ntp_utc, int64_t local_utc)
 {
     sync->offset_s = ntp_utc - local_utc;
