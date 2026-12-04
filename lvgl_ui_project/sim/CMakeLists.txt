@@ -76,6 +76,12 @@ set(LVGL_VERSION "v9.6.0" CACHE STRING "LVGL version (git tag or branch)")
 # Folder with the UI exported from LVGL Pro (the parent of this sim/ folder).
 set(UI_DIR "${CMAKE_CURRENT_SOURCE_DIR}/.." CACHE PATH "Folder with the exported UI")
 
+# Link the C runtime statically in Release, so the exe runs on a PC without the
+# Visual C++ runtime installed. Debug keeps the debug runtime for debugging.
+if(MSVC)
+  set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
+endif()
+
 set(CMAKE_C_STANDARD 99)
 set(CMAKE_C_STANDARD_REQUIRED ON)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)

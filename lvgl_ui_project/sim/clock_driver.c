@@ -20,6 +20,8 @@ static clock_sync_t sync;
 
 static void set_timezone(const char * tz_posix)
 {
+    /* NULL keeps the PC's own time zone, which Windows already knows. */
+    if(tz_posix == NULL) return;
 #ifdef _WIN32
     _putenv_s("TZ", tz_posix);
     _tzset();
@@ -29,6 +31,8 @@ static void set_timezone(const char * tz_posix)
 #endif
 }
 
+/* Writing the subjects is all the UI needs: the bound hands and rollers redraw
+ * themselves when a value changes. */
 static void apply_fields(const clock_time_fields_t * f)
 {
     lv_subject_set_int(subject_clock_hour_hand_rotation, f->hour_rotation);
@@ -38,6 +42,9 @@ static void apply_fields(const clock_time_fields_t * f)
     lv_subject_set_int(subject_clock_date_index, f->date_index);
 }
 
+/* Runs on the LVGL timer, so it shares the UI lock and can set subjects
+ * directly. Every pass re-reads the clock, so the hands keep moving between
+ * NTP packets. */
 static void poll_cb(lv_timer_t * timer)
 {
     LV_UNUSED(timer);

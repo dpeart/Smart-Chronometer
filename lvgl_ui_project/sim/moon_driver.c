@@ -15,6 +15,8 @@
 static uint8_t shadow_pixels[MOON_SIZE * MOON_SIZE * 4];
 static lv_image_dsc_t shadow_dsc;
 
+/* Phase changes slowly, so once a minute is plenty; the shadow buffer is
+ * redrawn and handed to the bound image through its subject. */
 static void update_moon(lv_timer_t * timer)
 {
     LV_UNUSED(timer);

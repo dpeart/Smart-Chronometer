@@ -13,7 +13,7 @@ extern "C" {
 #endif
 
 /**
- * @param tz_posix  POSIX time zone, e.g. "EST5EDT,M3.2.0,M11.1.0"
+ * @param tz_posix  POSIX time zone to use, or NULL for this PC's own zone
  */
 void clock_driver_init(const char * tz_posix);
 

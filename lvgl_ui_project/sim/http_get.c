@@ -10,6 +10,9 @@
 #include <winhttp.h>
 #pragma comment(lib, "winhttp.lib")
 
+/* Uses the system's WinHTTP, so the simulator needs no extra libraries and
+ * picks up the PC's proxy settings. The buffer is filled in full or not at all,
+ * so callers never parse a truncated reply. */
 bool http_get(const char * host, const char * path, bool secure, char * out, size_t cap)
 {
     wchar_t whost[256];

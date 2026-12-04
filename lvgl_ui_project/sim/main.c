@@ -36,7 +36,8 @@ int main(void)
     lv_screen_load(clock_home_create());
 
     /* Time comes from NTP packets on UDP port 12300 (see tools/ntp/send_ntp.ps1). */
-    clock_driver_init(LOCATION_TZ);
+    /* NULL uses this PC's time zone, so the clock follows whichever machine runs it. */
+    clock_driver_init(NULL);
 
     /* Forecast from Open-Meteo; refreshes every 15 minutes. */
     weather_driver_init();

@@ -153,8 +153,8 @@ static volatile LONG fetch_running = 0;
 static weather_forecast_t result;
 static volatile ULONGLONG next_fetch_at = 0;
 
-/* The historical average changes once a day, so fetch it only at the first
- * refresh of each day. */
+/* The historical average changes once a day and the archive reply is large,
+ * so it is fetched only at the first refresh of each day. */
 static void refresh_historical_mean(void)
 {
     static char archive[ARCHIVE_BUFFER_SIZE];
@@ -185,6 +185,9 @@ static void refresh_historical_mean(void)
 
 static bool location_detected = false;
 
+/* Network I/O happens here, off the UI thread. The worker only publishes
+ * results; the LVGL timer applies them, so widgets are never touched from this
+ * thread. A failed fetch retries sooner than a successful one refreshes. */
 static DWORD WINAPI fetch_thread(LPVOID unused)
 {
     (void)unused;

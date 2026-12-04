@@ -25,6 +25,7 @@ typedef int sock_t;
 
 static sock_t sock = INVALID_SOCK;
 
+/* Bound to loopback only, so the test port is not reachable from the network. */
 bool ntp_udp_open(uint16_t port)
 {
 #ifdef _WIN32
@@ -56,6 +57,7 @@ bool ntp_udp_open(uint16_t port)
     return true;
 }
 
+/* Non-blocking so the LVGL loop never waits on the network. */
 bool ntp_udp_receive(uint8_t * buf, size_t cap, size_t * len)
 {
     if(sock == INVALID_SOCK) return false;
