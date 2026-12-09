@@ -17,7 +17,8 @@ extern "C" {
 #include <stdint.h>
 
 typedef struct {
-    double age_days;        /* days since the last new moon, 0 .. ~29.53 */
+    double age_days;        /* phase as days since new moon at the mean rate, 0 .. ~29.53
+                               (the true elongation / 360 x the synodic month) */
     double illuminated;     /* 0.0 new .. 1.0 full */
     bool waxing;            /* true from new moon to full moon */
 } moon_phase_t;

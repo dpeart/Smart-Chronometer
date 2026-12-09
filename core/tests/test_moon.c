@@ -4,6 +4,7 @@
  * Host tests for core/moon.c.
  */
 
+#include <stdbool.h>
 #include <stdio.h>
 #include <string.h>
 
@@ -18,31 +19,58 @@ static int failures = 0;
     } \
 } while(0)
 
-/* 2000-01-21 04:40 UTC was a full moon; 2000-01-06 18:14 UTC was a new moon. */
-#define UNIX_2000_01_06_1814 947182440LL
-#define UNIX_2000_01_21_0440 948429600LL
+#define SYNODIC 29.530588853
 
-static void test_known_phases(void)
+/* Hours between the computed phase and a new (target 0) or full (target
+ * SYNODIC / 2) moon, wrapping across the start of the cycle. */
+static double hours_from(const moon_phase_t * p, double target_days)
 {
-    moon_phase_t p;
-
-    moon_phase_at(UNIX_2000_01_06_1814, &p);
-    CHECK(p.illuminated < 0.02);
-
-    /* The mean-month model can be off by about half a day, so only check that
-     * the disc is close to fully lit here, not which side of full it is on. */
-    moon_phase_at(UNIX_2000_01_21_0440, &p);
-    CHECK(p.illuminated > 0.98);
+    double d = p->age_days - target_days;
+    while(d > SYNODIC / 2) d -= SYNODIC;
+    while(d < -SYNODIC / 2) d += SYNODIC;
+    return (d < 0 ? -d : d) * 24.0;
 }
 
-static void test_waxing_and_half(void)
+/* Solar eclipses happen at new moon and lunar eclipses at full moon, so their
+ * published times (UTC, to the minute) are good reference phases. A plain
+ * mean month misses some of these by up to 16 hours. */
+static void test_eclipse_phases(void)
+{
+    static const struct { int64_t unix; bool full; const char * what; } events[] = {
+        { 1503340200LL, false, "2017-08-21 18:30 solar eclipse" },
+        { 1712600460LL, false, "2024-04-08 18:21 solar eclipse" },
+        { 1743245880LL, false, "2025-03-29 10:58 solar eclipse" },
+        { 1667905320LL, true,  "2022-11-08 11:02 lunar eclipse" },
+        { 1741935300LL, true,  "2025-03-14 06:55 lunar eclipse" },
+        { 947182440LL,  false, "2000-01-06 18:14 new moon" },
+    };
+
+    for(size_t i = 0; i < sizeof events / sizeof events[0]; i++) {
+        moon_phase_t p;
+        moon_phase_at(events[i].unix, &p);
+        double off = hours_from(&p, events[i].full ? SYNODIC / 2 : 0.0);
+        if(off >= 1.0) printf("  %s: %.1f h off\n", events[i].what, off);
+        CHECK(off < 1.0);
+        if(events[i].full) CHECK(p.illuminated > 0.999);
+        else CHECK(p.illuminated < 0.001);
+    }
+}
+
+static void test_waxing_crescent(void)
 {
     moon_phase_t p;
 
-    /* About 7.4 days after new moon: first quarter, roughly half lit. */
-    moon_phase_at(UNIX_2000_01_06_1814 + (int64_t)(7.38 * 86400), &p);
+    /* 2026-12-10 02:00 UTC, a day after new moon: a thin waxing crescent,
+     * about 1% lit (the user's almanac gave 0.8% earlier that evening). */
+    moon_phase_at(1796868000LL, &p);
     CHECK(p.waxing);
-    CHECK(p.illuminated > 0.45 && p.illuminated < 0.55);
+    CHECK(p.illuminated > 0.005 && p.illuminated < 0.015);
+
+    /* Six hours before a full moon it is still waxing; six after, waning. */
+    moon_phase_at(1741935300LL - 6 * 3600, &p);
+    CHECK(p.waxing);
+    moon_phase_at(1741935300LL + 6 * 3600, &p);
+    CHECK(!p.waxing);
 }
 
 static void test_negative_time_wraps(void)
@@ -74,8 +102,8 @@ static void test_shadow_full_and_new(void)
 
 int main(void)
 {
-    test_known_phases();
-    test_waxing_and_half();
+    test_eclipse_phases();
+    test_waxing_crescent();
     test_negative_time_wraps();
     test_shadow_full_and_new();
 
