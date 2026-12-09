@@ -6,6 +6,7 @@ list(
   ${CMAKE_CURRENT_LIST_DIR}/fonts/font_clock_mono_light_16_data.c
   ${CMAKE_CURRENT_LIST_DIR}/fonts/font_clock_mono_light_20_data.c
   ${CMAKE_CURRENT_LIST_DIR}/fonts/font_clock_mono_medium_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/fonts/font_clock_mono_regular_14_data.c
   ${CMAKE_CURRENT_LIST_DIR}/fonts/font_clock_mono_regular_data.c
   ${CMAKE_CURRENT_LIST_DIR}/fonts/font_weather_detail_data.c
   ${CMAKE_CURRENT_LIST_DIR}/fonts/font_weather_detail_large_data.c
@@ -17,6 +18,8 @@ list(
   ${CMAKE_CURRENT_LIST_DIR}/images/clock_face_light_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/clock_hour_hand_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/clock_hour_hand_shadow_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/images/clock_mark_house_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/images/clock_mark_pine_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/clock_minute_hand_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/clock_minute_hand_shadow_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/clock_moon_full_data.c

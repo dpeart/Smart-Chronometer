@@ -36,7 +36,7 @@
 
 		<lv_button
 			x="77"
-			y="192"
+			y="172"
 			width="96"
 			height="96"
 			style_bg_opa="0%"
@@ -64,14 +64,91 @@
 				duration="300"
 			/>
 		</lv_button>
+		<!-- Outdoor temperature alone, centred under the icon: no indoor sensor -->
 		<lv_label
 			text="{subject_clock_weather_temperature}"
 			x="77"
-			y="284"
+			y="264"
 			width="96"
-			height="30"
+			height="22"
 			style_text_align="center"
 			style_text_font="font_clock_mono_regular"
+			hidden="{subject_clock_indoor_visible == 1}"
+		>
+			<style
+				name="style_clock_dark_gold_text"
+				enabled="{subject_clock_dark_theme == 1}"
+			/>
+			<style
+				name="style_clock_light_gold_text"
+				enabled="{subject_clock_dark_theme == 0}"
+			/>
+		</lv_label>
+
+		<!-- With an indoor sensor: pine + outdoor, house + indoor. The marks share a
+		     12 px column at x=102 and the numbers start at x=119. Mark y = label y
+		     plus the gap from the label's top to the middle of its digits, measured
+		     in the simulator. Both rows share one colour; the marks say which is which. -->
+		<lv_image
+			src="clock_mark_pine"
+			x="102"
+			y="266"
+			width="12"
+			height="12"
+			hidden="{subject_clock_indoor_visible == 0}"
+		>
+			<style
+				name="style_clock_dark_mark_primary"
+				enabled="{subject_clock_dark_theme == 1}"
+			/>
+			<style
+				name="style_clock_light_mark_primary"
+				enabled="{subject_clock_dark_theme == 0}"
+			/>
+		</lv_image>
+		<lv_label
+			text="{subject_clock_weather_temperature}"
+			x="119"
+			y="264"
+			width="54"
+			height="22"
+			style_text_font="font_clock_mono_regular"
+			hidden="{subject_clock_indoor_visible == 0}"
+		>
+			<style
+				name="style_clock_dark_gold_text"
+				enabled="{subject_clock_dark_theme == 1}"
+			/>
+			<style
+				name="style_clock_light_gold_text"
+				enabled="{subject_clock_dark_theme == 0}"
+			/>
+		</lv_label>
+		<lv_image
+			src="clock_mark_house"
+			x="102"
+			y="289"
+			width="11"
+			height="11"
+			hidden="{subject_clock_indoor_visible == 0}"
+		>
+			<style
+				name="style_clock_dark_mark_primary"
+				enabled="{subject_clock_dark_theme == 1}"
+			/>
+			<style
+				name="style_clock_light_mark_primary"
+				enabled="{subject_clock_dark_theme == 0}"
+			/>
+		</lv_image>
+		<lv_label
+			text="{subject_clock_indoor_temperature}"
+			x="119"
+			y="287"
+			width="54"
+			height="20"
+			style_text_font="font_clock_mono_regular_14"
+			hidden="{subject_clock_indoor_visible == 0}"
 		>
 			<style
 				name="style_clock_dark_gold_text"

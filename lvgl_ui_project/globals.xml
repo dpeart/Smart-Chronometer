@@ -113,6 +113,14 @@
 			max_value="1"
 		/>
 		<string name="subject_clock_weather_temperature" value="-100°" />
+		<!-- Home Assistant indoor sensor, e.g. "71°". While 0, the clock face hides it and the house and pine marks -->
+		<string name="subject_clock_indoor_temperature" value="-100°" />
+		<int
+			name="subject_clock_indoor_visible"
+			value="0"
+			min_value="0"
+			max_value="1"
+		/>
 		<int
 			name="subject_clock_day_index"
 			value="5"
@@ -298,12 +306,31 @@
 			src_path="images/moon_phase_full.png"
 			color_format="argb8888"
 		/>
+		<!-- Temperature marks, white so styles can tint them; drawn by tools/marks/make_marks.py -->
+		<data
+			name="clock_mark_house"
+			src_path="images/mark_house_11.png"
+			color_format="argb8888"
+		/>
+		<data
+			name="clock_mark_pine"
+			src_path="images/mark_pine_12.png"
+			color_format="argb8888"
+		/>
 	</images>
 	<fonts>
 		<bin
 			name="font_clock_mono_regular"
 			src_path="fonts/IBMPlexMono-Regular.ttf"
 			size="16"
+			bpp="4"
+			symbols="°"
+			as_file="false"
+		/>
+		<bin
+			name="font_clock_mono_regular_14"
+			src_path="fonts/IBMPlexMono-Regular.ttf"
+			size="14"
 			bpp="4"
 			symbols="°"
 			as_file="false"
@@ -419,6 +446,17 @@
 		<style
 			name="style_clock_light_lume_text"
 			text_color="{clock_lume_light}"
+		/>
+		<!-- Tints for the white temperature marks -->
+		<style
+			name="style_clock_dark_mark_primary"
+			image_recolor="{clock_gold_dark}"
+			image_recolor_opa="100%"
+		/>
+		<style
+			name="style_clock_light_mark_primary"
+			image_recolor="{clock_gold_light}"
+			image_recolor_opa="100%"
 		/>
 		<style
 			name="style_clock_dark_roller_main"
