@@ -8,9 +8,11 @@
 
 #include "lvgl.h"
 #include "weather_driver.h"
+#include "clock_driver.h"
+#include "clock_temps.h"
+#include "config_store.h"
 #include "http_get.h"
 #include "location.h"
-#include "location_config.h"
 #include "weather.h"
 #include UI_HEADER
 
@@ -64,8 +66,9 @@ static void apply_forecast(const weather_forecast_t * f)
     const weather_current_t * c = &f->current;
     int code = c->weather_code;
 
+    /* The clock face may show a Home Assistant sensor instead; clock_temps decides. */
+    clock_temps_set_forecast_outdoor(c->temperature_f);
     snprintf(buf, sizeof buf, "%d°", round_to_int(c->temperature_f));
-    lv_subject_set_string(subject_clock_weather_temperature, buf);
     lv_subject_set_string(subject_weather_current_temperature, buf);
 
     lv_subject_set_string(subject_weather_location, result_location.city);
@@ -155,10 +158,11 @@ static volatile ULONGLONG next_fetch_at = 0;
 
 /* The historical average changes once a day and the archive reply is large,
  * so it is fetched only at the first refresh of each day. */
+static int archive_yday = -1;      /* reset when the location changes */
+
 static void refresh_historical_mean(void)
 {
     static char archive[ARCHIVE_BUFFER_SIZE];
-    static int archive_yday = -1;
     char path[512];
 
     time_t now = (time_t)clock_driver_now_utc();
@@ -195,15 +199,25 @@ static DWORD WINAPI fetch_thread(LPVOID unused)
     char path[512];
     bool ok = false;
 
-    /* Look the location up once. Until it succeeds, the default stays in use. */
-    if(LOCATION_AUTO_DETECT && !location_detected) {
+    app_config_t cfg;
+    config_store_get(&cfg);
+
+    /* A manual location from the settings is used as is. Otherwise the location
+     * is looked up once; until that succeeds the settings' location stays in use. */
+    if(!cfg.location_auto || !location_detected) {
+        location_set_default(&location);
+        snprintf(location.city, sizeof location.city, "%s", cfg.city);
+        location.latitude = cfg.latitude;
+        location.longitude = cfg.longitude;
+    }
+    if(cfg.location_auto && !location_detected) {
         char reply[1024];
         if(http_get(IP_API_HOST, location_ip_api_path(), false, reply, sizeof reply) &&
            location_parse_ip_api(reply, &location)) {
             location_detected = true;
             printf("Location: %s (%.4f, %.4f)\n", location.city, location.latitude, location.longitude);
         } else {
-            printf("Location: lookup failed, using default %s\n", location.city);
+            printf("Location: lookup failed, using %s from the settings\n", location.city);
         }
     }
 
@@ -233,6 +247,20 @@ static void poll_cb(lv_timer_t * timer)
 
     if(InterlockedCompareExchange(&result_ready, 0, 1) == 1) {
         apply_forecast(&result);
+    }
+
+    /* A saved settings change may move the location: look it up again and
+     * refetch at once. Waits for a running fetch, which uses these variables. */
+    static unsigned seen_version = 0;
+    unsigned version = config_store_version();
+    if(!fetch_running && version != seen_version) {
+        if(seen_version != 0) {
+            location_detected = false;
+            archive_yday = -1;
+            InterlockedExchange(&historical_valid, 0);
+            next_fetch_at = 0;
+        }
+        seen_version = version;
     }
 
     if(!fetch_running && GetTickCount64() >= next_fetch_at) {

@@ -13,7 +13,9 @@
 #include "clock_driver.h"
 #include "weather_driver.h"
 #include "moon_driver.h"
-#include "location_config.h"
+#include "config_store.h"
+#include "config_server.h"
+#include "ha_driver.h"
 #include "../screens/weather_home_gen.h"
 #include "../screens/clock_home_gen.h"
 // #include "../screens/components/weather_day_card_gen.h"
@@ -39,8 +41,16 @@ int main(void)
     /* NULL uses this PC's time zone, so the clock follows whichever machine runs it. */
     clock_driver_init(NULL);
 
+    /* Saved settings (location, Home Assistant), editable at
+     * http://127.0.0.1:8080/ while the simulator runs. */
+    config_store_init();
+    config_server_start(CONFIG_SERVER_PORT);
+
     /* Forecast from Open-Meteo; refreshes every 15 minutes. */
     weather_driver_init();
+
+    /* Home Assistant indoor and outdoor sensors for the clock face. */
+    ha_driver_init();
 
     /* Moon phase and shadow, updated once a minute. */
     moon_driver_init();

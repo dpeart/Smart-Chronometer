@@ -233,12 +233,27 @@ FetchContent_Declare(
   GIT_SHALLOW TRUE)
 FetchContent_MakeAvailable(cjson)
 
+# The settings page, embedded as a C array (rebuilt whenever the HTML changes).
+set(CONFIG_PAGE_HTML "${CLOCK_CORE_DIR}/web/config_page.html")
+set(CONFIG_PAGE_C "${CMAKE_BINARY_DIR}/config_page_html.c")
+add_custom_command(
+  OUTPUT "${CONFIG_PAGE_C}"
+  COMMAND ${CMAKE_COMMAND} -DIN=${CONFIG_PAGE_HTML} -DOUT=${CONFIG_PAGE_C}
+          -DNAME=config_page_html -P "${CMAKE_CURRENT_SOURCE_DIR}/embed_text.cmake"
+  DEPENDS "${CONFIG_PAGE_HTML}" "${CMAKE_CURRENT_SOURCE_DIR}/embed_text.cmake"
+  COMMENT "Embedding config_page.html"
+  VERBATIM)
+
 add_executable(${PROJECT_NAME} main.c hal.c ntp_udp.c clock_driver.c
   http_get.c weather_driver.c moon_driver.c
+  config_store.c config_server.c ha_driver.c clock_temps.c
+  "${CONFIG_PAGE_C}"
   ${CLOCK_CORE_DIR}/clock_time.c
   ${CLOCK_CORE_DIR}/weather.c
   ${CLOCK_CORE_DIR}/moon.c
-  ${CLOCK_CORE_DIR}/location.c)
+  ${CLOCK_CORE_DIR}/location.c
+  ${CLOCK_CORE_DIR}/config.c
+  ${CLOCK_CORE_DIR}/ha.c)
 target_include_directories(${PROJECT_NAME} PRIVATE
   ${CMAKE_CURRENT_SOURCE_DIR}
   ${CLOCK_CORE_DIR}
