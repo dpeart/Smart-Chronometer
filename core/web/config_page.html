@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Chronometer settings</title>
+<style>
+  :root {
+    --bg: #090b0f; --panel: #171b24; --line: #454e5c; --text: #d8dce2;
+    --muted: #9aa3b0; --gold: #d5ae62; --error: #f08a7a; --ok: #9bd49b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  main { max-width: 640px; margin: 0 auto; padding: 24px 16px 48px; }
+  h1 { color: var(--gold); font-size: 22px; font-weight: 600; margin: 0 0 4px; }
+  .sub { color: var(--muted); margin: 0 0 24px; }
+  fieldset {
+    border: 1px solid var(--line); border-radius: 10px; background: var(--panel);
+    padding: 16px; margin: 0 0 20px;
+  }
+  legend { color: var(--gold); padding: 0 6px; font-weight: 600; }
+  label { display: block; margin: 12px 0 4px; }
+  label.check { display: flex; gap: 8px; align-items: center; margin-top: 4px; }
+  input[type=text], input[type=password], input[type=number] {
+    width: 100%; padding: 8px 10px; border-radius: 6px; border: 1px solid var(--line);
+    background: var(--bg); color: var(--text); font: inherit;
+  }
+  input:disabled { opacity: 0.5; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .hint { color: var(--muted); font-size: 13px; margin: 4px 0 0; }
+  button {
+    background: var(--gold); color: #1a1408; border: 0; border-radius: 6px;
+    padding: 10px 20px; font: inherit; font-weight: 600; cursor: pointer;
+  }
+  button:disabled { opacity: 0.6; cursor: default; }
+  #message { margin-left: 12px; }
+  .error { color: var(--error); }
+  .ok { color: var(--ok); }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 6px 4px; border-top: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: normal; width: 90px; }
+  code { color: var(--gold); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Smart Chronometer</h1>
+  <p class="sub">Settings take effect as soon as you save.</p>
+
+  <form id="form" novalidate>
+    <fieldset>
+      <legend>Location</legend>
+      <label class="check"><input type="checkbox" id="location_auto"> Find my location automatically</label>
+      <p class="hint">Uses your public IP address (ip-api.com). The city below is used until the lookup succeeds, or always when this is off.</p>
+      <label for="city">City name (shown on the weather screen)</label>
+      <input type="text" id="city" maxlength="47" autocomplete="off">
+      <div class="row">
+        <div>
+          <label for="latitude">Latitude</label>
+          <input type="number" id="latitude" step="any" min="-90" max="90">
+        </div>
+        <div>
+          <label for="longitude">Longitude</label>
+          <input type="number" id="longitude" step="any" min="-180" max="180">
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Home Assistant</legend>
+      <label for="ha_url">Address</label>
+      <input type="text" id="ha_url" maxlength="127" placeholder="http://192.168.1.10:8123" autocomplete="off">
+      <label for="ha_token">Long-lived access token</label>
+      <input type="password" id="ha_token" maxlength="511" autocomplete="new-password">
+      <p class="hint" id="token_hint">Create one in Home Assistant under your profile, Security, Long-lived access tokens.</p>
+      <label class="check" id="token_clear_row" hidden><input type="checkbox" id="ha_token_clear"> Remove the saved token</label>
+      <label for="ha_indoor_entity">Indoor temperature sensor</label>
+      <input type="text" id="ha_indoor_entity" maxlength="95" placeholder="sensor.living_room_temperature" autocomplete="off">
+      <p class="hint">Shown on the clock face beside the outdoor temperature. Leave empty to hide it.</p>
+      <label for="ha_outdoor_entity">Outdoor temperature sensor (optional)</label>
+      <input type="text" id="ha_outdoor_entity" maxlength="95" placeholder="sensor.outdoor_temperature" autocomplete="off">
+      <p class="hint">When set and reporting, the clock face uses it instead of the forecast. The weather screen always shows the forecast.</p>
+    </fieldset>
+
+    <button type="submit" id="save">Save</button><span id="message" role="status"></span>
+  </form>
+
+  <fieldset style="margin-top:24px">
+    <legend>Home Assistant status</legend>
+    <table>
+      <tr><th>Indoor</th><td id="status_indoor">…</td></tr>
+      <tr><th>Outdoor</th><td id="status_outdoor">…</td></tr>
+    </table>
+    <p class="hint">Settings file: <code id="config_file">…</code></p>
+  </fieldset>
+</main>
+
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const textFields = ["city", "ha_url", "ha_indoor_entity", "ha_outdoor_entity"];
+
+function showMessage(text, isError) {
+  const m = $("message");
+  m.textContent = text;
+  m.className = isError ? "error" : "ok";
+}
+
+function syncLocationFields() {
+  // The coordinates are still the fallback in automatic mode, so they stay editable.
+  $("city").required = !$("location_auto").checked;
+}
+
+function fill(cfg) {
+  $("location_auto").checked = !!cfg.location_auto;
+  $("latitude").value = cfg.latitude;
+  $("longitude").value = cfg.longitude;
+  for (const f of textFields) $(f).value = cfg[f] || "";
+  $("ha_token").value = "";
+  $("ha_token").placeholder = cfg.ha_token_set ? "Saved (leave empty to keep it)" : "";
+  $("token_clear_row").hidden = !cfg.ha_token_set;
+  $("ha_token_clear").checked = false;
+  syncLocationFields();
+}
+
+async function load() {
+  const r = await fetch("/api/config");
+  if (!r.ok) throw new Error("Could not load the settings");
+  fill(await r.json());
+}
+
+function numberOrNull(id) {
+  const v = $(id).value.trim();
+  return v === "" ? null : Number(v);
+}
+
+$("form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const body = {
+    location_auto: $("location_auto").checked,
+    latitude: numberOrNull("latitude"),
+    longitude: numberOrNull("longitude"),
+    ha_token: $("ha_token").value,
+    ha_token_clear: $("ha_token_clear").checked,
+  };
+  for (const f of textFields) body[f] = $(f).value;
+  if (body.latitude === null || body.longitude === null || Number.isNaN(body.latitude) || Number.isNaN(body.longitude)) {
+    showMessage("Enter a latitude and longitude.", true);
+    return;
+  }
+
+  $("save").disabled = true;
+  showMessage("Saving…", false);
+  try {
+    const r = await fetch("/api/config", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    });
+    const reply = await r.json();
+    if (!r.ok) {
+      showMessage(reply.error || "Could not save.", true);
+    } else {
+      fill(reply);
+      showMessage("Saved.", false);
+      setTimeout(refreshStatus, 1500);
+    }
+  } catch (err) {
+    showMessage("Could not reach the clock.", true);
+  } finally {
+    $("save").disabled = false;
+  }
+});
+
+$("location_auto").addEventListener("change", syncLocationFields);
+
+function describe(s) {
+  if (!s || !s.configured) return "Not set up";
+  let text = s.entity + ": ";
+  if (typeof s.temperature_f === "number") {
+    text += s.temperature_f.toFixed(1) + "°F (" + s.age_s + " s ago)";
+    if (!s.in_use) text += ", too old to show";
+    if (s.message !== "OK") text += ". Last try: " + s.message;
+  } else {
+    text += s.message;
+  }
+  return text;
+}
+
+async function refreshStatus() {
+  try {
+    const r = await fetch("/api/status");
+    const s = await r.json();
+    // textContent, not innerHTML: these strings come from Home Assistant.
+    $("status_indoor").textContent = describe(s.indoor);
+    $("status_outdoor").textContent = describe(s.outdoor);
+    $("config_file").textContent = s.config_file || "";
+  } catch (err) {
+    $("status_indoor").textContent = "Clock not reachable";
+    $("status_outdoor").textContent = "";
+  }
+}
+
+load().catch((err) => showMessage(err.message, true));
+refreshStatus();
+setInterval(refreshStatus, 5000);
+</script>
+</body>
+</html>
